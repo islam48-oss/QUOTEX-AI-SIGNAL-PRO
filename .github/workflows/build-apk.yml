@@ -1,4 +1,4 @@
-name: Build Quotex AI APK
+name: Build Quotex AI APK V6
 
 on:
   workflow_dispatch:
@@ -8,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
@@ -21,9 +20,8 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
-        run: |
-          unzip -q QUOTEX-AI-SIGNAL-PRO-ANDROID-SMART-ADAPTATION-V5.zip -d source
+      - name: Extract V6 project
+        run: unzip -q QUOTEX-AI-SIGNAL-PRO-ANDROID-V6.zip -d source
 
       - name: Build APK
         run: gradle -p source/quotex_ai_android assembleDebug
@@ -31,5 +29,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: QUOTEX-AI-SIGNAL-PRO-V5
+          name: QUOTEX-AI-SIGNAL-PRO-V6
           path: source/quotex_ai_android/app/build/outputs/apk/debug/app-debug.apk
